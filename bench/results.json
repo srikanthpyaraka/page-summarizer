@@ -358,5 +358,130 @@
         "expected": "tutorial"
       }
     ]
+  },
+  {
+    "date": "2026-12-17",
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "tasks": 8,
+    "success": 100,
+    "validFirstTry": 100,
+    "validAfterRetry": 100,
+    "avgLatencyS": 2.05,
+    "avgTtftS": 0.78,
+    "apiErrors": 0,
+    "price": [
+      0.1,
+      0.5
+    ],
+    "tokensIn": 7730,
+    "tokensOut": 2847,
+    "costUsd": 0.0022,
+    "rows": [
+      {
+        "id": "news-transit",
+        "ok": true,
+        "correct": true,
+        "firstTryValid": true,
+        "attempts": 1,
+        "latencyMs": 2276.035334,
+        "ttftMs": 1052.6142089999998,
+        "inputTokens": 942,
+        "outputTokens": 333,
+        "got": "news",
+        "expected": "news"
+      },
+      {
+        "id": "tutorial-git",
+        "ok": true,
+        "correct": true,
+        "firstTryValid": true,
+        "attempts": 1,
+        "latencyMs": 1876.7007500000004,
+        "ttftMs": 624.0843330000002,
+        "inputTokens": 966,
+        "outputTokens": 336,
+        "got": "tutorial",
+        "expected": "tutorial"
+      },
+      {
+        "id": "product-headphones",
+        "ok": true,
+        "correct": true,
+        "firstTryValid": true,
+        "attempts": 1,
+        "latencyMs": 1789.8269999999993,
+        "ttftMs": 634.101917,
+        "inputTokens": 975,
+        "outputTokens": 353,
+        "got": "product",
+        "expected": "product"
+      },
+      {
+        "id": "research-sleep",
+        "ok": true,
+        "correct": true,
+        "firstTryValid": true,
+        "attempts": 1,
+        "latencyMs": 1965.4328750000004,
+        "ttftMs": 687.9699580000006,
+        "inputTokens": 992,
+        "outputTokens": 377,
+        "got": "research",
+        "expected": "research"
+      },
+      {
+        "id": "opinion-offices",
+        "ok": true,
+        "correct": true,
+        "firstTryValid": true,
+        "attempts": 1,
+        "latencyMs": 2088.9174169999997,
+        "ttftMs": 735.3822919999993,
+        "inputTokens": 937,
+        "outputTokens": 359,
+        "got": "opinion",
+        "expected": "opinion"
+      },
+      {
+        "id": "docs-api",
+        "ok": true,
+        "correct": true,
+        "firstTryValid": true,
+        "attempts": 1,
+        "latencyMs": 1855.780041,
+        "ttftMs": 647.886708,
+        "inputTokens": 996,
+        "outputTokens": 370,
+        "got": "documentation",
+        "expected": "documentation"
+      },
+      {
+        "id": "news-storm",
+        "ok": true,
+        "correct": true,
+        "firstTryValid": true,
+        "attempts": 1,
+        "latencyMs": 2175.8584169999995,
+        "ttftMs": 964.6472090000007,
+        "inputTokens": 933,
+        "outputTokens": 334,
+        "got": "news",
+        "expected": "news"
+      },
+      {
+        "id": "tutorial-bread",
+        "ok": true,
+        "correct": true,
+        "firstTryValid": true,
+        "attempts": 1,
+        "latencyMs": 2380.9734999999982,
+        "ttftMs": 897.1090419999982,
+        "inputTokens": 989,
+        "outputTokens": 385,
+        "got": "tutorial",
+        "expected": "tutorial"
+      }
+    ]
   }
 ]

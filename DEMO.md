@@ -32,6 +32,8 @@ You should see `gemma4:e4b`. If not, run `ollama pull gemma4:e4b`.
 1. Click the TL;DR Lens icon. The side panel opens on the right.
 2. Click **⚙︎**. Provider: **Google Gemini**. Model: `gemini-3.1-flash-lite`.
 3. Paste your API key from <https://aistudio.google.com/apikey> and click **Save**.
+4. For Claude: choose **Anthropic Claude**, model `claude-haiku-5-5`, paste a key from <https://platform.claude.com> → API keys, and **Save**.
+   Each provider keeps its own saved key, so you can switch back and forth.
 
 ### 5. Try it
 1. Open an article, for example <https://en.wikipedia.org/wiki/Bread>.

@@ -3,7 +3,7 @@
 A Chrome side-panel extension that turns any web page into a **schema-validated JSON summary card**:
 title, TL;DR, category, sentiment, 3–5 key points, reading time and follow-up questions.
 
-- **Free LLMs:** Google Gemini (free AI Studio key), **Ollama** (local), or any OpenAI-compatible API (Groq, OpenRouter free models).
+- **Models:** Google **Gemini Flash** (free AI Studio key), **Claude Haiku 5.5** (official Anthropic SDK), **Ollama** (local), or any OpenAI-compatible API (Groq, OpenRouter).
 - **Streaming:** the raw JSON appears token by token in "Live model output" while it arrives.
 - **Structured output:** the model must return JSON matching `lib/schema.js`. Every reply is checked by `lib/validate.js`.
   If the check fails, the extension **retries once** and sends the exact error list back to the model.
@@ -17,7 +17,8 @@ title, TL;DR, category, sentiment, 3–5 key points, reading time and follow-up 
 | `sidepanel.html/.css/.js` | UI: settings, live stream, rendered card, metrics |
 | `lib/schema.js` | JSON Schema + prompt + retry message |
 | `lib/validate.js` | Dependency-free JSON Schema validator with readable errors |
-| `lib/providers.js` | Streaming clients: Gemini SSE, Ollama NDJSON, OpenAI-compatible SSE |
+| `lib/providers.js` | Streaming clients: Gemini SSE, Claude (Anthropic SDK `messages.stream`), Ollama NDJSON, OpenAI-compatible SSE |
+| `vendor/anthropic-sdk.js` | The official `@anthropic-ai/sdk`, bundled so the extension needs no build step. Rebuild with `npm install && npm run build:sdk` |
 | `lib/runner.js` | Validate → retry once with errors → report attempts, latency, tokens |
 | `bench/` | Task set, benchmark runner, offline mock and self-test |
 
@@ -29,6 +30,7 @@ title, TL;DR, category, sentiment, 3–5 key points, reading time and follow-up 
    - **Gemini:** paste a free key from <https://aistudio.google.com/apikey>. Model `gemini-3.1-flash-lite` (fastest in our tests; full Flash models were often overloaded).
    - **Ollama:** `brew install ollama`, `ollama pull gemma4:e4b`, then start it so the extension is allowed to call it:
      `OLLAMA_ORIGINS="chrome-extension://*" ollama serve`
+   - **Claude Haiku:** provider **Anthropic Claude**, model `claude-haiku-5-5`. Paste an API key from <https://platform.claude.com> → API keys.
    - **Groq / OpenRouter:** set the base URL (`https://api.groq.com/openai/v1` or `https://openrouter.ai/api/v1`) and paste your key.
 4. Open any article and click **Summarise this page**.
 
@@ -47,6 +49,8 @@ Real runs (each one adds a row to `RESULTS.md`):
 ```bash
 GEMINI_API_KEY=your_key node bench/run.mjs --provider gemini --model gemini-3.1-flash-lite
 node bench/run.mjs --provider ollama --model gemma4:e4b
+ant auth login   # or set ANTHROPIC_API_KEY
+node bench/run.mjs --provider anthropic --model claude-haiku-5-5
 OPENAI_API_KEY=your_groq_key node bench/run.mjs --provider openai --model llama-3.1-8b-instant --base-url https://api.groq.com/openai/v1
 ```
 
@@ -57,7 +61,7 @@ Use `--price IN,OUT` (USD per 1M tokens) to estimate a paid-tier price.
 ## Demo video
 
 Step-by-step setup, a shot list with narration, and upload steps are in **[DEMO.md](DEMO.md)**.
-To show the retry on camera, tick **"Demo: make the first reply break the schema"** in the panel. The first reply is
+To show the retry on camera, use Gemini and tick **"Demo: make the first reply break the schema"** in the panel (Claude Haiku and Ollama keep to the schema even when told not to). The first reply is
 told to break three rules, the validator catches the errors, and the real retry (sent without that instruction) fixes them.
 
 **Demo video:** _add YouTube link here_

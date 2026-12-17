@@ -5,6 +5,13 @@
   "type": "module",
   "scripts": {
     "test": "node bench/selftest.mjs",
-    "bench": "node bench/run.mjs"
+    "bench": "node bench/run.mjs",
+    "build:sdk": "esbuild scripts/anthropic-entry.js --bundle --minify --format=esm --platform=neutral --main-fields=module,main --target=es2022 --outfile=vendor/anthropic-sdk.js --legal-comments=eof"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
   }
 }

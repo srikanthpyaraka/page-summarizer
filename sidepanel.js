@@ -4,11 +4,13 @@ import { getPageCard } from "./lib/runner.js";
 const $ = (id) => document.getElementById(id);
 const MODEL_HINTS = {
   gemini: ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-3.8-flash"],
+  anthropic: ["claude-haiku-5-5", "claude-haiku-4-5"],
   ollama: ["gemma4:e4b", "gemma4:e2b", "gemma4:12b", "qwen3.8"],
   openai: ["llama-3.1-8b-instant", "llama-3.3-70b-versatile", "meta-llama/llama-3.3-70b-instruct:free"]
 };
 const HINTS = {
   gemini: "Free key at aistudio.google.com → Get API key.",
+  anthropic: "Create an API key at platform.claude.com → API keys.",
   ollama: 'Run: OLLAMA_ORIGINS="chrome-extension://*" ollama serve',
   openai: "Groq: api.groq.com/openai/v1 · OpenRouter: openrouter.ai/api/v1"
 };

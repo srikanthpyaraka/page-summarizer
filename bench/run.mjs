@@ -3,7 +3,8 @@
 // bench/results.json and rewrites RESULTS.md with a comparison table of every model run so far.
 //
 //   GEMINI_API_KEY=... node bench/run.mjs --provider gemini --model gemini-2.5-flash
-//   node bench/run.mjs --provider ollama --model llama3.2
+//   ANTHROPIC_API_KEY=... node bench/run.mjs --provider anthropic --model claude-haiku-5-5
+//   node bench/run.mjs --provider ollama --model gemma4:e4b
 //   OPENAI_API_KEY=... node bench/run.mjs --provider openai --model llama-3.1-8b-instant --base-url https://api.groq.com/openai/v1
 import fs from "node:fs";
 import path from "node:path";
@@ -16,9 +17,10 @@ const args = Object.fromEntries(
 );
 const provider = args.provider || "gemini";
 const model = args.model;
-const apiKey = provider === "gemini" ? process.env.GEMINI_API_KEY : process.env.OPENAI_API_KEY;
+const apiKey = { gemini: process.env.GEMINI_API_KEY, anthropic: process.env.ANTHROPIC_API_KEY, openai: process.env.OPENAI_API_KEY }[provider];
 // USD per 1M tokens [input, output], paid tier. Free tier / local = $0 actual. Check current prices before publishing.
-const PRICES = {}; // e.g. { "some-model": [0.10, 0.40] }. Left empty: free tier / local runs cost $0.
+// USD per 1M tokens [input, output] for paid models. Models not listed (Gemini free tier, Ollama) cost $0.
+const PRICES = { "claude-haiku-5-5": [0.10, 0.50], "claude-haiku-4-5": [1.00, 5.00] };
 const price = args.price ? args.price.split(",").map(Number) : provider === "ollama" ? [0, 0] : PRICES[model] || [0, 0];
 const chat = args.mock ? (await import("./mock.mjs")).mockChat : undefined;
 
@@ -86,7 +88,7 @@ function writeReport(merged) {
     }),
     "",
     "Latency and first-token time are averaged over answered tasks and include the validation retry when one was needed.",
-    "Cost is what the run actually cost: Gemini on the free AI Studio tier and Ollama on this machine are both $0.",
+    "Cost is what the run actually cost: Gemini on the free AI Studio tier and Ollama on this machine are $0; Claude Haiku 5.5 is billed at $0.10 / $0.50 per 1M input / output tokens.",
     "Pass `--price IN,OUT` (USD per 1M tokens) to estimate a paid-tier price instead. Raw per-task data: `bench/results.json`.", ""
   ].join("\n");
   fs.writeFileSync(path.join(here, "..", "RESULTS.md"), md);
