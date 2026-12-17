@@ -22,4 +22,10 @@ assert.equal(r.attempts.length, 2);
 assert.equal(r.firstTryValid, false);
 assert.match(r.attempts[0].errors[0], /key_points/);
 assert.ok(streamed.length > 0);
+// Demo switch: attempt 1 gets the break instruction, attempt 2 must not.
+const seen = [];
+const spy = async (o) => { seen.push(o.messages.at(-1).content); return mockChat({ ...o, messages: o.messages.slice(0, 2).concat(seen.length > 1 ? [{}] : []) }); };
+await getPageCard({ settings: {}, page: { text: "Some news text" }, chat: spy, demoForceRetry: true });
+assert.match(seen[0], /DEMO OVERRIDE/);
+assert.doesNotMatch(seen[1], /DEMO OVERRIDE/);
 console.log("selftest: all checks passed");

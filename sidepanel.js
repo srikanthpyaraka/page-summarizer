@@ -102,6 +102,7 @@ $("run").addEventListener("click", async () => {
       settings: { ...settings, apiKey: keys[settings.provider] },
       page,
       signal: controller.signal,
+      demoForceRetry: $("demoRetry").checked,
       onBusy: (e, ms) => setStatus(`Model busy (${e.message.match(/HTTP \d+/)?.[0] || 'network'}), retrying in ${ms / 1000}s…`, "bad"),
       onToken: (t) => {
         $("stream").append(t);

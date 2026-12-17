@@ -11,6 +11,8 @@ button:disabled { opacity: .5; cursor: default; }
 label { display: grid; gap: 3px; font-size: 12px; color: var(--muted); }
 input, select { font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); }
 .hint { font-size: 12px; color: var(--muted); margin: 0; }
+.demo { display: flex; gap: 6px; align-items: center; margin-top: 12px; font-size: 12px; }
+.demo input { margin: 0; }
 .actions { display: flex; gap: 8px; margin: 12px 0; }
 #run { flex: 1; }
 .status { font-size: 13px; min-height: 1.4em; color: var(--muted); }

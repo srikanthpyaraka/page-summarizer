@@ -54,15 +54,11 @@ Metrics per model: **success** (valid and correct category), **valid JSON on the
 **API errors**, **average latency**, **time to first token**, **tokens**, and **cost** (free tier and local = $0).
 Use `--price IN,OUT` (USD per 1M tokens) to estimate a paid-tier price.
 
-## Demo video checklist (about 2 minutes)
+## Demo video
 
-1. 0:00 Say what it is in one line, then show the side panel and the provider settings.
-2. 0:15 Open a news article and click **Summarise**. Point out the JSON streaming live, then the rendered card and metrics.
-3. 0:45 Switch to Ollama (or Groq) and run the same page. Compare speed.
-4. 1:10 Show the retry: use a tiny model (e.g. `gemma4:e2b`) or a long page until one reply fails validation.
-   The red "✗ Validation failed … ↻ Retrying" block appears in the stream.
-5. 1:35 Show `RESULTS.md` in the repo and run `npm test` in a terminal.
-6. Upload as Unlisted or Public on YouTube, then add the link below.
+Step-by-step setup, a shot list with narration, and upload steps are in **[DEMO.md](DEMO.md)**.
+To show the retry on camera, tick **"Demo: make the first reply break the schema"** in the panel. The first reply is
+told to break three rules, the validator catches the errors, and the real retry (sent without that instruction) fixes them.
 
 **Demo video:** _add YouTube link here_
 
