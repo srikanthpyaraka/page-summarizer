@@ -1,0 +1,27 @@
+:root { --fg:#1d1d1f; --muted:#6b6b72; --line:#e4e4e8; --accent:#3b5bdb; --ok:#2b8a3e; --bad:#c92a2a; --bg:#fff; --soft:#f6f7f9; }
+@media (prefers-color-scheme: dark) { :root { --fg:#ececf1; --muted:#9a9aa3; --line:#33343a; --bg:#18191c; --soft:#222327; --accent:#748ffc; --ok:#69db7c; --bad:#ff8787; } }
+* { box-sizing: border-box; }
+body { font: 14px/1.45 system-ui, -apple-system, sans-serif; margin: 0; padding: 14px; color: var(--fg); background: var(--bg); }
+header { display: flex; justify-content: space-between; align-items: center; }
+h1 { font-size: 18px; margin: 0; }
+button { font: inherit; border: 0; border-radius: 8px; padding: 8px 12px; background: var(--accent); color: #fff; cursor: pointer; }
+button.ghost { background: transparent; color: var(--fg); border: 1px solid var(--line); }
+button:disabled { opacity: .5; cursor: default; }
+#settings { display: grid; gap: 8px; margin: 12px 0; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--soft); }
+label { display: grid; gap: 3px; font-size: 12px; color: var(--muted); }
+input, select { font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); }
+.hint { font-size: 12px; color: var(--muted); margin: 0; }
+.actions { display: flex; gap: 8px; margin: 12px 0; }
+#run { flex: 1; }
+.status { font-size: 13px; min-height: 1.4em; color: var(--muted); }
+.status.ok { color: var(--ok); } .status.bad { color: var(--bad); }
+details { margin: 8px 0; } summary { cursor: pointer; color: var(--muted); font-size: 12px; }
+pre#stream { white-space: pre-wrap; word-break: break-word; font: 12px/1.4 ui-monospace, Menlo, monospace; background: var(--soft); border-radius: 8px; padding: 10px; max-height: 220px; overflow: auto; margin: 6px 0 0; }
+pre#stream .divider { color: var(--bad); }
+#card { border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-top: 10px; }
+#card h2 { font-size: 16px; margin: 0 0 6px; }
+.tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+.tag { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: var(--soft); border: 1px solid var(--line); }
+#card h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 12px 0 4px; }
+#card ul { margin: 0; padding-left: 18px; }
+.metrics { font-size: 12px; color: var(--muted); margin-top: 10px; font-variant-numeric: tabular-nums; }

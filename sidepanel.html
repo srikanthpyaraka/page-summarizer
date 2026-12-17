@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>TL;DR Lens</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <header>
+    <h1>TL;DR Lens</h1>
+    <button id="toggleSettings" class="ghost" title="Settings">⚙︎</button>
+  </header>
+
+  <section id="settings" hidden>
+    <label>Provider
+      <select id="provider"></select>
+    </label>
+    <label>Model <input id="model" list="modelHints" /></label>
+    <datalist id="modelHints"></datalist>
+    <label id="keyRow">API key <input id="apiKey" type="password" autocomplete="off" /></label>
+    <label>Base URL <input id="baseUrl" /></label>
+    <p class="hint" id="providerHint"></p>
+    <button id="save">Save</button>
+  </section>
+
+  <div class="actions">
+    <button id="run">Summarise this page</button>
+    <button id="stop" class="ghost" hidden>Stop</button>
+  </div>
+
+  <div id="status" class="status"></div>
+
+  <details id="streamBox" open>
+    <summary>Live model output</summary>
+    <pre id="stream"></pre>
+  </details>
+
+  <article id="card" hidden></article>
+  <div id="metrics" class="metrics"></div>
+
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>
