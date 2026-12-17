@@ -1,11 +1,11 @@
 {
   "manifest_version": 3,
-  "name": "TL;DR Lens",
+  "name": "Page Summarizer",
   "version": "1.0.0",
   "description": "Turns any page into a schema-validated JSON summary card using Gemini, Ollama or any OpenAI-compatible LLM.",
   "permissions": ["sidePanel", "scripting", "activeTab", "storage"],
   "host_permissions": ["<all_urls>"],
   "background": { "service_worker": "background.js", "type": "module" },
-  "action": { "default_title": "Open TL;DR Lens" },
+  "action": { "default_title": "Open Page Summarizer" },
   "side_panel": { "default_path": "sidepanel.html" }
 }

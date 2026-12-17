@@ -4,8 +4,8 @@
 
 ### 1. Get the code
 ```bash
-git clone https://github.com/srikanthpyaraka/tldr-lens.git
-cd tldr-lens
+git clone https://github.com/srikanthpyaraka/page-summarizer.git
+cd page-summarizer
 ```
 
 ### 2. Start Ollama so Chrome may call it
@@ -25,11 +25,11 @@ You should see `gemma4:e4b`. If not, run `ollama pull gemma4:e4b`.
 ### 3. Load the extension in Chrome
 1. Open `chrome://extensions`.
 2. Turn on **Developer mode** (top right).
-3. Click **Load unpacked** and pick the `tldr-lens` folder (the one with `manifest.json`).
-4. Click the puzzle-piece icon in the toolbar and **pin** TL;DR Lens.
+3. Click **Load unpacked** and pick the `page-summarizer` folder (the one with `manifest.json`).
+4. Click the puzzle-piece icon in the toolbar and **pin** Page Summarizer.
 
 ### 4. Set up Gemini
-1. Click the TL;DR Lens icon. The side panel opens on the right.
+1. Click the Page Summarizer icon. The side panel opens on the right.
 2. Click **⚙︎**. Provider: **Google Gemini**. Model: `gemini-3.1-flash-lite`.
 3. Paste your API key from <https://aistudio.google.com/apikey> and click **Save**.
 4. For Claude: choose **Anthropic Claude**, model `claude-haiku-5-5`, paste a key from <https://platform.claude.com> → API keys, and **Save**.
@@ -53,8 +53,8 @@ You should see `gemma4:e4b`. If not, run `ollama pull gemma4:e4b`.
 
 **Before recording:** close unrelated tabs, hide your bookmarks bar (⌘⇧B), and open these tabs in advance:
 1. A news or Wikipedia article.
-2. The repo's `RESULTS.md` on GitHub: <https://github.com/srikanthpyaraka/tldr-lens/blob/main/RESULTS.md>
-3. A Terminal in the `tldr-lens` folder.
+2. The repo's `RESULTS.md` on GitHub: <https://github.com/srikanthpyaraka/page-summarizer/blob/main/RESULTS.md>
+3. A Terminal in the `page-summarizer` folder.
 
 Do one run with Gemini and one with Ollama before you record, so the model is already loaded and the first run on camera is quick.
 
@@ -65,7 +65,7 @@ To stop, click ■ in the menu bar. The `.mov` file is saved to your Desktop.
 
 | Time | Do this | Say something like |
 |---|---|---|
-| 0:00 | Show the article with the side panel open | "This is TL;DR Lens, a Chrome extension that turns any page into a structured summary card using free LLMs." |
+| 0:00 | Show the article with the side panel open | "This is Page Summarizer, a Chrome extension that turns any page into a structured summary card using free LLMs." |
 | 0:15 | Open ⚙︎ and show the provider list | "It works with Google Gemini, local Ollama models, or any OpenAI-compatible API like Groq." |
 | 0:25 | Gemini 3.1 Flash-Lite: click **Summarise** | "The reply streams in as it's generated. You can see the raw JSON arriving token by token." |
 | 0:40 | Point at the card and metrics | "The model must return JSON matching a schema. Every reply is validated: here it passed first try, in about 2 seconds." |
@@ -79,7 +79,7 @@ Tips: speak slowly, keep the mouse still while text streams, and zoom the page w
 
 ## Part 3: Upload to YouTube and link it
 1. Go to <https://studio.youtube.com> → **Create** → **Upload videos** and pick the `.mov` from your Desktop.
-2. Title: `TL;DR Lens: streaming, schema-validated LLM output in a Chrome extension`.
+2. Title: `Page Summarizer: streaming, schema-validated LLM output in a Chrome extension`.
    In the description, paste the repo link.
 3. Visibility: **Unlisted** (only people with the link) or **Public**. Click **Publish** and copy the link.
 4. In `README.md`, replace `_add YouTube link here_` with the link, then:

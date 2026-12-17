@@ -1,7 +1,7 @@
-# TL;DR Lens
+# Page Summarizer
 
 A Chrome side-panel extension that turns any web page into a **schema-validated JSON summary card**:
-title, TL;DR, category, sentiment, 3–5 key points, reading time and follow-up questions.
+title, a short summary (`tldr`), category, sentiment, 3–5 key points, reading time and follow-up questions.
 
 - **Models:** Google **Gemini Flash** (free AI Studio key), **Claude Haiku 5.5** (official Anthropic SDK), **Ollama** (local), or any OpenAI-compatible API (Groq, OpenRouter).
 - **Streaming:** the raw JSON appears token by token in "Live model output" while it arrives.
@@ -25,7 +25,7 @@ title, TL;DR, category, sentiment, 3–5 key points, reading time and follow-up 
 ## Install the extension
 
 1. Open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked**, and pick this folder.
-2. Pin **TL;DR Lens** and click it. The side panel opens.
+2. Pin **Page Summarizer** and click it. The side panel opens.
 3. Click ⚙︎ and choose a provider:
    - **Gemini:** paste a free key from <https://aistudio.google.com/apikey>. Model `gemini-3.1-flash-lite` (fastest in our tests; full Flash models were often overloaded).
    - **Ollama:** `brew install ollama`, `ollama pull gemma4:e4b`, then start it so the extension is allowed to call it:
