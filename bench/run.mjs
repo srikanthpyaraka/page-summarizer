@@ -10,6 +10,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { getPageCard } from "../lib/runner.js";
+import { PRICES, costUsd } from "../lib/pricing.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const args = Object.fromEntries(
@@ -18,9 +19,6 @@ const args = Object.fromEntries(
 const provider = args.provider || "gemini";
 const model = args.model;
 const apiKey = { gemini: process.env.GEMINI_API_KEY, anthropic: process.env.ANTHROPIC_API_KEY, openai: process.env.OPENAI_API_KEY }[provider];
-// USD per 1M tokens [input, output], paid tier. Free tier / local = $0 actual. Check current prices before publishing.
-// USD per 1M tokens [input, output] for paid models. Models not listed (Gemini free tier, Ollama) cost $0.
-const PRICES = { "claude-haiku-5-5": [0.10, 0.50], "claude-haiku-4-5": [1.00, 5.00] };
 const price = args.price ? args.price.split(",").map(Number) : provider === "ollama" ? [0, 0] : PRICES[model] || [0, 0];
 const chat = args.mock ? (await import("./mock.mjs")).mockChat : undefined;
 
@@ -55,7 +53,7 @@ const summary = {
   success: pct((x) => x.correct), validFirstTry: pct((x) => x.firstTryValid), validAfterRetry: pct((x) => x.ok),
   avgLatencyS: +(avg("latencyMs") / 1000).toFixed(2), avgTtftS: +(avg("ttftMs") / 1000).toFixed(2),
   apiErrors: rows.filter((x) => x.attempts === 0).length, price,
-  tokensIn: tokIn, tokensOut: tokOut, costUsd: +((tokIn * price[0] + tokOut * price[1]) / 1e6).toFixed(5), rows
+  tokensIn: tokIn, tokensOut: tokOut, costUsd: +costUsd(model, tokIn, tokOut, price).toFixed(5), rows
 };
 console.log(`\nSuccess ${summary.success}% · valid 1st try ${summary.validFirstTry}% · valid after retry ${summary.validAfterRetry}% · ` +
   `avg ${summary.avgLatencyS}s · cost $${summary.costUsd}`);

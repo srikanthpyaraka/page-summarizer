@@ -1,3 +1,4 @@
+[hidden] { display: none !important; }
 :root { --fg:#1d1d1f; --muted:#6b6b72; --line:#e4e4e8; --accent:#3b5bdb; --ok:#2b8a3e; --bad:#c92a2a; --bg:#fff; --soft:#f6f7f9; }
 @media (prefers-color-scheme: dark) { :root { --fg:#ececf1; --muted:#9a9aa3; --line:#33343a; --bg:#18191c; --soft:#222327; --accent:#748ffc; --ok:#69db7c; --bad:#ff8787; } }
 * { box-sizing: border-box; }
@@ -27,3 +28,25 @@ pre#stream .divider { color: var(--bad); }
 #card h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 12px 0 4px; }
 #card ul { margin: 0; padding-left: 18px; }
 .metrics { font-size: 12px; color: var(--muted); margin-top: 10px; font-variant-numeric: tabular-nums; }
+button.secondary { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+.current { font-size: 12px; color: var(--muted); margin: 10px 0 0; }
+.compareWith { display: flex; flex-direction: row; align-items: center; gap: 6px; margin: -4px 0 8px; }
+.compareWith select { flex: 1; font-size: 12px; padding: 4px 6px; }
+.lane { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 12px; }
+.lane:first-child { border-top: 0; margin-top: 4px; }
+.lane h4 { margin: 0 0 4px; font-size: 13px; display: flex; justify-content: space-between; gap: 8px; }
+.lane h4 small { color: var(--muted); font-weight: normal; }
+.lane .laneStatus { font-size: 12px; color: var(--muted); min-height: 1.3em; }
+.lane .laneStatus.ok { color: var(--ok); } .lane .laneStatus.bad { color: var(--bad); }
+.lane pre { white-space: pre-wrap; word-break: break-word; font: 12px/1.4 ui-monospace, Menlo, monospace; background: var(--soft); border-radius: 8px; padding: 10px; max-height: 220px; overflow: auto; margin: 6px 0 0; }
+.lanes-2 .lane pre { max-height: 130px; }
+.lane pre .divider { color: var(--bad); }
+.lane .card { border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-top: 10px; }
+.lane .card h2 { font-size: 16px; margin: 0 0 6px; }
+.lane .card h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 12px 0 4px; }
+.lane .card ul { margin: 0; padding-left: 18px; }
+#compareTable table { width: 100%; border-collapse: collapse; font-size: 12px; margin: 8px 0; font-variant-numeric: tabular-nums; }
+#compareTable th, #compareTable td { text-align: left; padding: 5px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+#compareTable th { color: var(--muted); font-weight: 600; }
+#compareTable td.best { color: var(--ok); font-weight: 600; }
+#compareTable .agree { font-size: 12px; color: var(--muted); margin: 4px 0 0; }

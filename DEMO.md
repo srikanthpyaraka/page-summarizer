@@ -38,7 +38,9 @@ You should see `gemma4:e4b`. If not, run `ollama pull gemma4:e4b`.
 ### 5. Try it
 1. Open an article, for example <https://en.wikipedia.org/wiki/Bread>.
 2. Click **Summarise this page**. JSON streams into "Live model output", then the card and metrics appear.
-3. Switch the provider to **Ollama (local)** in ⚙︎ (model `gemma4:e4b`), click **Save**, and run it again. It's slower (about 15–40 s) but runs entirely on your Mac.
+3. Pick a second model under **Compare against** (e.g. Anthropic Claude · claude-haiku-5-5) and click **Compare ⇄**.
+   Both replies stream at the same time, then a table compares valid JSON, speed, tokens and cost.
+4. Optional: choose **Ollama (local)** in ⚙︎ (model `gemma4:e4b`). It's slower (about 15–40 s) but runs entirely on your Mac.
 
 ### If something goes wrong
 | Message | Fix |
@@ -71,8 +73,8 @@ To stop, click ■ in the menu bar. The `.mov` file is saved to your Desktop.
 | 0:40 | Point at the card and metrics | "The model must return JSON matching a schema. Every reply is validated: here it passed first try, in about 2 seconds." |
 | 0:55 | Tick **Demo: make the first reply break the schema** and click **Summarise** | "To show the retry, I'm forcing the first reply to break the schema." |
 | 1:05 | Point at the red ✗ block | "The validator caught four errors: a missing field, an extra field, too few key points, and a reading time of zero. Those exact errors go back to the model, and it fixes them on the single retry." |
-| 1:25 | Untick the demo box. Switch to **Ollama / gemma4:e4b** and run on the same page | "Now the same page on Gemma 4 running locally with Ollama: no internet and no cost, but slower." |
-| 1:50 | Open `RESULTS.md` on GitHub | "I benchmarked 8 fixed pages on three models. Flash-Lite and Gemma 4 both scored 100% valid JSON; Gemini 3.5 Flash only failed because Google's servers were overloaded." |
+| 1:25 | Untick the demo box. Choose **Anthropic Claude · claude-haiku-5-5** under Compare against and click **Compare ⇄** | "Now the same page on Gemini Flash and Claude Haiku at once. Both stream live, and the table compares valid JSON, speed, tokens and cost; the green cells are the winners." |
+| 1:50 | Open `RESULTS.md` on GitHub | "For the full comparison I benchmarked 8 fixed pages. Gemini Flash-Lite and Claude Haiku both scored 100% valid JSON at about 2 seconds; Haiku cost a fifth of a cent for all 8." |
 | 2:10 | Terminal: `npm test` | "There are offline tests for the validator and the retry loop. The code and results are on GitHub." |
 
 Tips: speak slowly, keep the mouse still while text streams, and zoom the page with ⌘+ so the side panel is readable.

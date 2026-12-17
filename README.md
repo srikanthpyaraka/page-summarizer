@@ -7,6 +7,8 @@ title, a short summary (`tldr`), category, sentiment, 3–5 key points, reading 
 - **Streaming:** the raw JSON appears token by token in "Live model output" while it arrives.
 - **Structured output:** the model must return JSON matching `lib/schema.js`. Every reply is checked by `lib/validate.js`.
   If the check fails, the extension **retries once** and sends the exact error list back to the model.
+- **Compare mode:** **Compare ⇄** runs the current page on two models at once (e.g. Gemini Flash-Lite vs Claude Haiku), streams both side by side,
+  and shows a table of valid JSON, first-token time, total time, tokens and cost, highlighting the faster and cheaper model.
 - **Benchmark:** `bench/run.mjs` runs a fixed set of 8 pages through any model and writes `RESULTS.md`.
 
 ## Project layout
@@ -19,6 +21,7 @@ title, a short summary (`tldr`), category, sentiment, 3–5 key points, reading 
 | `lib/validate.js` | Dependency-free JSON Schema validator with readable errors |
 | `lib/providers.js` | Streaming clients: Gemini SSE, Claude (Anthropic SDK `messages.stream`), Ollama NDJSON, OpenAI-compatible SSE |
 | `vendor/anthropic-sdk.js` | The official `@anthropic-ai/sdk`, bundled so the extension needs no build step. Rebuild with `npm install && npm run build:sdk` |
+| `lib/pricing.js` | Per-model prices and cost labels, shared by the panel and the benchmark |
 | `lib/runner.js` | Validate → retry once with errors → report attempts, latency, tokens |
 | `bench/` | Task set, benchmark runner, offline mock and self-test |
 
