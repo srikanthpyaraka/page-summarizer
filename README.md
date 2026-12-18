@@ -67,7 +67,7 @@ Step-by-step setup, a shot list with narration, and upload steps are in **[DEMO.
 To show the retry on camera, use Gemini and tick **"Demo: make the first reply break the schema"** in the panel (Claude Haiku and Ollama keep to the schema even when told not to). The first reply is
 told to break three rules, the validator catches the errors, and the real retry (sent without that instruction) fixes them.
 
-**Demo video:** _add YouTube link here_
+**Demo video:** https://youtu.be/qSCmc43Pagg
 
 ## Results
 
